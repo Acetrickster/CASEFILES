@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel , config
 
 from datetime import datetime
 class UserCreate(BaseModel):
@@ -23,3 +23,17 @@ class UserLogin(BaseModel):
 class Token(BaseModel):
     access_token: str
     token_type: str
+
+class UserProfile(BaseModel):
+    name: str
+    username: str
+    cases_created: int
+    cases_solved: int
+
+    class Config:
+        from_attributes = True
+
+
+class UserUpdate(BaseModel):
+    name: str | None = None
+    username: str | None = None

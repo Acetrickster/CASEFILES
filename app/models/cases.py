@@ -13,5 +13,3 @@ class Cases(Base):
     updated_at = Column(DateTime, default=func.now())
     is_solved = Column(Boolean , default=False)
     solved_reply_id = Column(Integer, ForeignKey("replies.id") , nullable=True)
-
-    
